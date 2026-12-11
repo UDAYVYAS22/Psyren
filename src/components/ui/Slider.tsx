@@ -316,7 +316,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
                   <span className="absolute inset-0 bg-accent-water rounded-full" />
                 </button>
               );
-            })}
+            })
           </div>
 
           {/* Tick Labels */}
