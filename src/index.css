@@ -1,0 +1,460 @@
+@import './styles/glass.css';
+@import './styles/animations.css';
+@import './styles/themes.css';
+@import './styles/accessibility.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   CSS Custom Properties (Design Tokens)
+   ========================================================================== */
+
+:root {
+  /* Text scale multiplier (1.0 = normal, 1.25 = large, 1.5 = extra large) */
+  --text-scale: 1;
+
+  /* Theme colors (updated by ThemeProvider) */
+  --mesh-from: #8B5CF6;
+  --mesh-via: #06B6D4;
+  --mesh-to: #F97316;
+}
+
+/* ==========================================================================
+   Base Reset & Typography
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 18px; /* Base 18px - minimum for accessibility */
+  -webkit-text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+}
+
+body {
+  font-family: 'Atkinson Hyperlegible', 'Inter', system-ui, sans-serif;
+  font-size: calc(1.125rem * var(--text-scale, 1));
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ensure minimum touch targets */
+button,
+[role="button"],
+a,
+input,
+select,
+textarea,
+[tabindex]:not([tabindex="-1"]) {
+  min-height: 56px;
+  min-width: 56px;
+}
+
+/* Focus styles - never remove */
+:focus-visible {
+  outline: none;
+  ring: 3px solid var(--accent-water);
+  ring-offset: 2px;
+  ring-offset-color: var(--bg-primary);
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  background: var(--accent-water);
+  color: white;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  z-index: 9999;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Selection colors */
+::selection {
+  background-color: var(--accent-water);
+  color: white;
+}
+
+/* ==========================================================================
+   Layout Utilities
+   ========================================================================== */
+
+.page-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Prevents flex overflow */
+}
+
+.page-content {
+  flex: 1;
+  padding: var(--space-6);
+  overflow-y: auto;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .page-content {
+    padding: var(--space-8);
+  }
+}
+
+/* Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.bento-col-2 {
+  grid-column: span 2;
+}
+
+.bento-col-3 {
+  grid-column: span 3;
+}
+
+@media (max-width: 1023px) {
+  .bento-col-2,
+  .bento-col-3 {
+    grid-column: span 1;
+  }
+}
+
+/* ==========================================================================
+   Glassmorphism Base Classes
+   ========================================================================== */
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(var(--backdrop-blur-glass));
+  box-shadow: var(--shadow-glass);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glass-inner-glow);
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-glass-hover);
+}
+
+/* Text on glass - ensures contrast with tint layer */
+.glass-text {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-text::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: var(--glass-text-tint);
+  border-radius: var(--radius-md);
+  z-index: -1;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   Button Base Styles
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-base);
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 56px;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent-water);
+  color: white;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0F766E;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.4);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(var(--backdrop-blur-glass));
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--glass-bg);
+}
+
+.btn-danger {
+  background: var(--accent-alert);
+  color: white;
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.3);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #E11D48;
+  box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4);
+}
+
+.btn-lg {
+  padding: var(--space-5) var(--space-8);
+  font-size: var(--text-lg);
+}
+
+.btn-sm {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  min-height: 44px;
+}
+
+.btn-icon {
+  padding: var(--space-3);
+  min-width: 56px;
+}
+
+/* ==========================================================================
+   Input Base Styles
+   ========================================================================== */
+
+.input {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-base);
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: var(--radius-lg);
+  transition: all 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent-water);
+  box-shadow: var(--shadow-focus);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input-error {
+  border-color: var(--accent-alert);
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.3);
+}
+
+.label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.helper-text {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
+.error-text {
+  font-size: var(--text-sm);
+  color: var(--accent-alert);
+  margin-top: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ==========================================================================
+   Scrollbar Styles
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mesh-gradient-bg {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+.high-contrast {
+  --glass-bg: var(--hc-card);
+  --glass-border: var(--hc-border);
+  --glass-bg-hover: var(--hc-card-hover);
+  --glass-inner-glow: transparent;
+  --shadow-glass: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-glass-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --glass-text-tint: transparent;
+  --input-bg: var(--hc-card);
+  --input-border: var(--hc-border);
+  --text-primary: var(--hc-text);
+  --text-muted: var(--hc-muted);
+  --bg-primary: var(--hc-bg);
+  --scrollbar-thumb: var(--hc-border);
+  --scrollbar-thumb-hover: var(--hc-text);
+}
+
+.high-contrast.dark {
+  --hc-bg: #0F172A;
+  --hc-card: #1E293B;
+  --hc-card-hover: #334155;
+  --hc-border: #475569;
+  --hc-text: #F8FAFC;
+  --hc-muted: #94A3B8;
+}
+
+.high-contrast:not(.dark) {
+  --hc-bg: #FFFFFF;
+  --hc-card: #FFFFFF;
+  --hc-card-hover: #F1F5F9;
+  --hc-border: #CBD5E1;
+  --hc-text: #0F172A;
+  --hc-muted: #475569;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .page-content {
+    padding: 0;
+  }
+
+  .glass-card {
+    box-shadow: none;
+    border: 1px solid #CBD5E1;
+    background: white;
+  }
+}

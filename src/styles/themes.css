@@ -1,0 +1,492 @@
+/* ==========================================================================
+   Theme Variants
+   ========================================================================== */
+
+/* Theme CSS Variables - controlled by ThemeProvider */
+:root {
+  /* Default: Aurora */
+  --theme-primary: #0D9488;
+  --theme-primary-hover: #0F766E;
+  --theme-primary-light: rgba(13, 148, 136, 0.15);
+  --theme-secondary: #8B5CF6;
+  --theme-accent: #F97316;
+  --mesh-from: #8B5CF6;
+  --mesh-via: #06B6D4;
+  --mesh-to: #F97316;
+}
+
+/* ==========================================================================
+   Light Mode Base (Default)
+   ========================================================================== */
+
+:root:not(.dark) {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-tertiary: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #1E293B;
+  --text-muted: #475569;
+  --text-on-accent: #FFFFFF;
+  --border-primary: #E2E8F0;
+  --border-secondary: #CBD5E1;
+  --shadow-color: rgba(15, 23, 42, 0.1);
+  --shadow-color-hover: rgba(15, 23, 42, 0.15);
+  --focus-ring: rgba(13, 148, 136, 0.4);
+  --overlay-bg: rgba(15, 23, 42, 0.5);
+  --toast-bg: rgba(255, 255, 255, 0.95);
+  --toast-border: #E2E8F0;
+  --input-bg: rgba(255, 255, 255, 0.15);
+  --input-border: rgba(255, 255, 255, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-text-tint: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   Dark Mode
+   ========================================================================== */
+
+.dark {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-tertiary: #334155;
+  --text-primary: #F8FAFC;
+  --text-secondary: #E2E8F0;
+  --text-muted: #94A3B8;
+  --text-on-accent: #FFFFFF;
+  --border-primary: #334155;
+  --border-secondary: #475569;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-color-hover: rgba(0, 0, 0, 0.4);
+  --focus-ring: rgba(13, 148, 136, 0.6);
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+  --toast-bg: rgba(30, 41, 59, 0.95);
+  --toast-border: #334155;
+  --input-bg: rgba(30, 41, 59, 0.7);
+  --input-border: rgba(148, 163, 184, 0.3);
+  --glass-bg: rgba(30, 41, 59, 0.6);
+  --glass-border: rgba(148, 163, 184, 0.2);
+  --glass-text-tint: rgba(15, 23, 42, 0.85);
+}
+
+/* ==========================================================================
+   Theme: Aurora (Default)
+   ========================================================================== */
+
+.theme-aurora {
+  --theme-primary: #0D9488;
+  --theme-primary-hover: #0F766E;
+  --theme-primary-light: rgba(13, 148, 136, 0.15);
+  --theme-secondary: #8B5CF6;
+  --theme-accent: #F97316;
+  --mesh-from: #8B5CF6;
+  --mesh-via: #06B6D4;
+  --mesh-to: #F97316;
+}
+
+/* ==========================================================================
+   Theme: Sunset
+   ========================================================================== */
+
+.theme-sunset {
+  --theme-primary: #F97316;
+  --theme-primary-hover: #EA580C;
+  --theme-primary-light: rgba(249, 115, 22, 0.15);
+  --theme-secondary: #F43F5E;
+  --theme-accent: #FBBF24;
+  --mesh-from: #F97316;
+  --mesh-via: #F43F5E;
+  --mesh-to: #FBBF24;
+}
+
+.theme-sunset .accent-water { color: #F97316; }
+.theme-sunset .bg-accent-water { background-color: #F97316; }
+.theme-sunset .border-accent-water { border-color: #F97316; }
+
+/* ==========================================================================
+   Theme: Ocean
+   ========================================================================== */
+
+.theme-ocean {
+  --theme-primary: #0D9488;
+  --theme-primary-hover: #0F766E;
+  --theme-primary-light: rgba(13, 148, 136, 0.15);
+  --theme-secondary: #06B6D4;
+  --theme-accent: #3B82F6;
+  --mesh-from: #0D9488;
+  --mesh-via: #06B6D4;
+  --mesh-to: #3B82F6;
+}
+
+.theme-ocean .accent-water { color: #0D9488; }
+.theme-ocean .bg-accent-water { background-color: #0D9488; }
+.theme-ocean .border-accent-water { border-color: #0D9488; }
+
+/* ==========================================================================
+   Theme: Midnight
+   ========================================================================== */
+
+.theme-midnight {
+  --theme-primary: #8B5CF6;
+  --theme-primary-hover: #7C3AED;
+  --theme-primary-light: rgba(139, 92, 246, 0.15);
+  --theme-secondary: #6366F1;
+  --theme-accent: #EC4899;
+  --mesh-from: #8B5CF6;
+  --mesh-via: #6366F1;
+  --mesh-to: #475569;
+}
+
+.theme-midnight .accent-water { color: #8B5CF6; }
+.theme-midnight .bg-accent-water { background-color: #8B5CF6; }
+.theme-midnight .border-accent-water { border-color: #8B5CF6; }
+
+/* ==========================================================================
+   Semantic Color Classes (use these instead of raw colors)
+   ========================================================================== */
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-on-accent { color: var(--text-on-accent); }
+
+.bg-primary { background-color: var(--bg-primary); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-tertiary { background-color: var(--bg-tertiary); }
+
+.border-primary { border-color: var(--border-primary); }
+.border-secondary { border-color: var(--border-secondary); }
+
+.shadow-theme { box-shadow: 0 4px 20px var(--shadow-color); }
+.shadow-theme-hover { box-shadow: 0 8px 30px var(--shadow-color-hover); }
+
+/* Accent colors - semantic */
+.accent-water { color: var(--theme-primary); }
+.bg-accent-water { background-color: var(--theme-primary); }
+.border-accent-water { border-color: var(--theme-primary); }
+.ring-accent-water { --tw-ring-color: var(--theme-primary); }
+
+.accent-calories { color: var(--theme-accent); }
+.bg-accent-calories { background-color: var(--theme-accent); }
+.border-accent-calories { border-color: var(--theme-accent); }
+.ring-accent-calories { --tw-ring-color: var(--theme-accent); }
+
+.accent-workout { color: var(--theme-secondary); }
+.bg-accent-workout { background-color: var(--theme-secondary); }
+.border-accent-workout { border-color: var(--theme-secondary); }
+.ring-accent-workout { --tw-ring-color: var(--theme-secondary); }
+
+.accent-success { color: #10B981; }
+.bg-accent-success { background-color: #10B981; }
+.border-accent-success { border-color: #10B981; }
+.ring-accent-success { --tw-ring-color: #10B981; }
+
+.accent-alert { color: #F43F5E; }
+.bg-accent-alert { background-color: #F43F5E; }
+.border-accent-alert { border-color: #F43F5E; }
+.ring-accent-alert { --tw-ring-color: #F43F5E; }
+
+/* Light variants for backgrounds */
+.bg-accent-water-light { background-color: var(--theme-primary-light); }
+.bg-accent-calories-light { background-color: rgba(249, 115, 22, 0.15); }
+.bg-accent-workout-light { background-color: rgba(139, 92, 246, 0.15); }
+.bg-accent-success-light { background-color: rgba(16, 185, 129, 0.15); }
+.bg-accent-alert-light { background-color: rgba(244, 63, 94, 0.15); }
+
+/* ==========================================================================
+   Component Theme Overrides
+   ========================================================================== */
+
+/* Sidebar */
+.sidebar {
+  background: var(--glass-bg);
+  border-right: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--backdrop-blur-glass));
+}
+
+.sidebar-item {
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.sidebar-item:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text-primary);
+}
+
+.sidebar-item.active {
+  background: var(--theme-primary-light);
+  color: var(--theme-primary);
+  border-right: 3px solid var(--theme-primary);
+}
+
+/* Bottom Tab Bar */
+.bottom-tab-bar {
+  background: var(--glass-bg);
+  border-top: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--backdrop-blur-glass));
+}
+
+.tab-item {
+  color: var(--text-muted);
+}
+
+.tab-item.active {
+  color: var(--theme-primary);
+}
+
+.tab-item.active .tab-icon {
+  color: var(--theme-primary);
+}
+
+/* Top Bar */
+.top-bar {
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--backdrop-blur-glass));
+}
+
+/* Cards */
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(var(--backdrop-blur-glass));
+  box-shadow: var(--shadow-glass);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--theme-primary);
+  color: var(--text-on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--theme-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--glass-bg-hover);
+}
+
+/* Progress Rings */
+.progress-ring-bg {
+  stroke: var(--border-primary);
+}
+
+.progress-ring-fill {
+  stroke: var(--theme-primary);
+}
+
+/* Water Glass */
+.water-glass {
+  background: linear-gradient(180deg, var(--theme-primary-light) 0%, transparent 100%);
+  border: 2px solid var(--theme-primary);
+}
+
+.water-glass-fill {
+  background: var(--theme-primary);
+}
+
+/* Form Elements */
+.input {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+}
+
+.input:focus {
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.label {
+  color: var(--text-primary);
+}
+
+.helper-text {
+  color: var(--text-muted);
+}
+
+/* Toast */
+.toast {
+  background: var(--toast-bg);
+  border: 1px solid var(--toast-border);
+  color: var(--text-primary);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  background: var(--overlay-bg);
+  backdrop-filter: blur(8px);
+}
+
+/* Badge */
+.badge {
+  background: var(--theme-primary-light);
+  color: var(--theme-primary);
+}
+
+.badge-secondary {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+/* Chip */
+.chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.chip.active {
+  background: var(--theme-primary-light);
+  color: var(--theme-primary);
+  border-color: var(--theme-primary);
+}
+
+/* Divider */
+.divider {
+  border-color: var(--border-primary);
+}
+
+/* Avatar */
+.avatar {
+  background: var(--theme-primary-light);
+  color: var(--theme-primary);
+}
+
+/* Empty State */
+.empty-state {
+  color: var(--text-muted);
+}
+
+.empty-state-icon {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+/* Help Button */
+.help-btn {
+  color: var(--text-muted);
+}
+
+.help-btn:hover {
+  color: var(--theme-primary);
+}
+
+/* Settings Sections */
+.settings-section {
+  border-color: var(--border-primary);
+}
+
+/* Onboarding */
+.onboarding-step {
+  color: var(--text-primary);
+}
+
+.onboarding-progress {
+  background: var(--border-primary);
+}
+
+.onboarding-progress-fill {
+  background: var(--theme-primary);
+}
+
+/* ==========================================================================
+   High Contrast Overrides (applied via .high-contrast class)
+   ========================================================================== */
+
+.high-contrast:not(.dark) {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-tertiary: #F1F5F9;
+  --text-primary: #0F172A;
+  --text-secondary: #1E293B;
+  --text-muted: #475569;
+  --text-on-accent: #FFFFFF;
+  --border-primary: #CBD5E1;
+  --border-secondary: #94A3B8;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-color-hover: rgba(0, 0, 0, 0.15);
+  --focus-ring: rgba(13, 148, 136, 0.5);
+  --overlay-bg: rgba(15, 23, 42, 0.6);
+  --toast-bg: #FFFFFF;
+  --toast-border: #CBD5E1;
+  --input-bg: #FFFFFF;
+  --input-border: #CBD5E1;
+  --glass-bg: #FFFFFF;
+  --glass-border: #CBD5E1;
+  --glass-text-tint: transparent;
+}
+
+.high-contrast.dark {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-tertiary: #334155;
+  --text-primary: #F8FAFC;
+  --text-secondary: #E2E8F0;
+  --text-muted: #94A3B8;
+  --text-on-accent: #FFFFFF;
+  --border-primary: #475569;
+  --border-secondary: #64748B;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --shadow-color-hover: rgba(0, 0, 0, 0.4);
+  --focus-ring: rgba(13, 148, 136, 0.6);
+  --overlay-bg: rgba(0, 0, 0, 0.8);
+  --toast-bg: #1E293B;
+  --toast-border: #475569;
+  --input-bg: #1E293B;
+  --input-border: #475569;
+  --glass-bg: #1E293B;
+  --glass-border: #475569;
+  --glass-text-tint: transparent;
+}
+
+/* High contrast removes glass effects */
+.high-contrast .glass,
+.high-contrast .glass-card,
+.high-contrast .card,
+.high-contrast .sidebar,
+.high-contrast .bottom-tab-bar,
+.high-contrast .top-bar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--shadow-color);
+}
+
+.high-contrast .glass::before,
+.high-contrast .glass-card::before,
+.high-contrast .card::before {
+  display: none;
+}
+
+/* High contrast focus rings */
+.high-contrast :focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Simple Mode (removes gamification)
+   ========================================================================== */
+
+.simple-mode .streak-display,
+.simple-mode .xp-display,
+.simple-mode .level-display,
+.simple-mode .badges-grid,
+.simple-mode .confetti-trigger,
+.simple-mode .celebration-animation {
+  display: none !important;
+}
+
+.simple-mode .gamification-hidden {
+  display: none !important;
+}

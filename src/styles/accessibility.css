@@ -1,0 +1,692 @@
+/* ==========================================================================
+   Accessibility Styles (WCAG 2.2 AAA)
+   ========================================================================== */
+
+/* ==========================================================================
+   Text Sizing & Spacing
+   ========================================================================== */
+
+/* Text scale applied to html element via --text-scale */
+html {
+  font-size: 18px; /* Base minimum */
+}
+
+html.text-scale-normal { --text-scale: 1; }
+html.text-scale-large { --text-scale: 1.25; }
+html.text-scale-xl { --text-scale: 1.5; }
+
+/* Ensure line height and spacing for readability */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    /* Smooth scaling transitions */
+    transition: font-size 0.2s ease;
+  }
+}
+
+/* Text spacing override for user stylesheets */
+@media (forced-colors: active) {
+  * {
+    line-height: 1.5 !important;
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
+  }
+}
+
+/* ==========================================================================
+   Focus Indicators (Never remove!)
+   ========================================================================== */
+
+/* Global focus visible - 3px solid, offset 2px */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring, #0D9488);
+  outline-offset: 2px;
+}
+
+/* Specific focus styles for different elements */
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring, #0D9488);
+  outline-offset: 2px;
+}
+
+/* Focus within for containers */
+.focus-ring:focus-within {
+  box-shadow: 0 0 0 3px var(--focus-ring, #0D9488);
+  outline-offset: 2px;
+}
+
+/* High contrast focus */
+.high-contrast :focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Touch Targets (Minimum 56x56px / 44x44px AAA = 56x56px)
+   ========================================================================== */
+
+/* All interactive elements */
+button,
+[role="button"],
+a,
+input,
+select,
+textarea,
+[tabindex]:not([tabindex="-1"]),
+.accordion-trigger,
+.tab-trigger,
+.dropdown-trigger,
+.tooltip-trigger {
+  min-height: 56px;
+  min-width: 56px;
+}
+
+/* Exception: inline elements in text */
+p button,
+li button,
+span button,
+td button,
+th button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+}
+
+/* Spacing between touch targets */
+.touch-target-group > * + * {
+  margin-left: var(--space-3); /* 12px minimum */
+}
+
+.touch-target-group-vertical > * + * {
+  margin-top: var(--space-3);
+}
+
+/* ==========================================================================
+   Contrast & Color
+   ========================================================================== */
+
+/* Never use color alone for meaning - enforced via component patterns */
+
+/* Error states must have icon + text */
+.error-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent-alert);
+}
+
+.error-state::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E");
+  flex-shrink: 0;
+}
+
+/* Success states */
+.success-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent-success);
+}
+
+.success-state::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M22 11.08V12a10 10 0 1 1-5.93-9.14'/%3E%3Cpolyline points='22 4 12 14.01 9 11.01'/%3E%3C/svg%3E");
+  flex-shrink: 0;
+}
+
+/* Warning states */
+.warning-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: #F59E0B;
+}
+
+.warning-state::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/%3E%3Cline x1='12' y1='9' x2='12' y2='13'/%3E%3Cline x1='12' y1='17' x2='12.01' y2='17'/%3E%3C/svg%3E");
+  flex-shrink: 0;
+}
+
+/* Info states */
+.info-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--theme-primary);
+}
+
+.info-state::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='16' x2='12' y2='12'/%3E%3Cline x1='12' y1='8' x2='12.01' y2='8'/%3E%3C/svg%3E");
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Pause mesh gradient */
+  .mesh-gradient-bg {
+    animation: none !important;
+  }
+
+  .mesh-gradient-bg::before,
+  .mesh-gradient-bg::after {
+    animation: none !important;
+  }
+
+  /* Disable Framer Motion animations via data attribute */
+  [data-reduced-motion] * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Confetti disabled */
+  .confetti-particle {
+    display: none !important;
+  }
+
+  /* Page transitions instant */
+  .page-transition {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Keyboard Navigation
+   ========================================================================== */
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-3) var(--space-6);
+  background: var(--theme-primary);
+  color: var(--text-on-accent);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: var(--text-base);
+  z-index: 9999;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* Focus trap visible indicator */
+.focus-trap-active {
+  position: relative;
+}
+
+.focus-trap-active::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--theme-primary);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Visible focus for keyboard-only users */
+:focus:not(:focus-visible) {
+  /* Remove outline for mouse users, keep for keyboard */
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Screen Reader Only
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only-focusable:focus {
+  position: absolute;
+  width: auto;
+  height: auto;
+  padding: var(--space-3) var(--space-6);
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--theme-primary);
+  color: var(--text-on-accent);
+  border-radius: var(--radius-lg);
+  z-index: 9999;
+}
+
+/* ==========================================================================
+   ARIA Live Regions
+   ========================================================================== */
+
+[aria-live="polite"],
+[aria-live="assertive"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visible toast for aria-live="assertive" */
+.toast-live {
+  position: fixed;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  max-width: 90vw;
+  animation: slide-up 0.3s var(--ease-spring-gentle);
+}
+
+/* ==========================================================================
+   Form Accessibility
+   ========================================================================== */
+
+/* Required field indicator */
+label[aria-required="true"]::after,
+label.required::after {
+  content: ' *';
+  color: var(--accent-alert);
+  margin-left: 2px;
+}
+
+/* Invalid input */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--accent-alert);
+}
+
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.3);
+}
+
+/* Described by */
+[aria-describedby] {
+  /* Visual indicator that help text exists */
+}
+
+.helper-text {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
+/* Error message linked via aria-describedby */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--accent-alert);
+  margin-top: var(--space-1);
+}
+
+.error-message::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='12' y1='8' x2='12' y2='12'/%3E%3Cline x1='12' y1='16' x2='12.01' y2='16'/%3E%3C/svg%3E");
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Modal & Dialog Accessibility
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(8px);
+  animation: fade-in 0.2s ease;
+}
+
+.modal-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 201;
+  max-width: 90vw;
+  max-height: 85vh;
+  width: 100%;
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 60px var(--shadow-color);
+  animation: modal-enter 0.2s var(--ease-spring-gentle);
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.modal-close:hover {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+}
+
+.modal-close:focus-visible {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* ==========================================================================
+   Tooltip Accessibility
+   ========================================================================== */
+
+.tooltip {
+  position: absolute;
+  z-index: 400;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(var(--backdrop-blur-glass));
+  color: var(--text-primary);
+  box-shadow: var(--shadow-glass);
+  white-space: nowrap;
+  animation: fade-in 0.15s ease;
+}
+
+.tooltip::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border: inherit;
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   Table Accessibility
+   ========================================================================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border-primary);
+}
+
+td {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+tr:focus-within {
+  background: var(--glass-bg);
+}
+
+/* ==========================================================================
+   List Accessibility
+   ========================================================================== */
+
+ul, ol {
+  padding-left: var(--space-6);
+}
+
+li {
+  margin-bottom: var(--space-2);
+}
+
+li::marker {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Image Accessibility
+   ========================================================================== */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Decorative images */
+img[alt=""],
+img[role="presentation"] {
+  /* Hidden from AT */
+}
+
+/* ==========================================================================
+   Print Accessibility
+   ========================================================================== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a, a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr, img {
+    page-break-inside: avoid;
+  }
+
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2, h3 {
+    page-break-after: avoid;
+  }
+}
+
+/* ==========================================================================
+   High Contrast Mode (Windows)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .glass,
+  .glass-card,
+  .card,
+  .btn-primary,
+  .btn-secondary,
+  .input,
+  .select {
+    border: 2px solid currentColor;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .btn-primary {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .btn-primary:hover {
+    background: Highlight;
+  }
+
+  .input:focus,
+  .select:focus,
+  button:focus,
+  [role="button"]:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .progress-ring-fill {
+    stroke: Highlight;
+  }
+
+  .water-glass-fill {
+    background: Highlight;
+  }
+
+  /* Disable gradients */
+  .mesh-gradient-bg {
+    background: Canvas;
+  }
+
+  .mesh-gradient-bg::before,
+  .mesh-gradient-bg::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Language-Specific Adjustments
+   ========================================================================== */
+
+/* Hindi/Devanagari - may need larger line height */
+[lang="hi"] {
+  line-height: 1.8;
+}
+
+/* Odia - may need larger line height */
+[lang="or"] {
+  line-height: 1.8;
+}
+
+/* RTL not needed for supported locales, but prepared */
+[dir="rtl"] {
+  direction: rtl;
+}
+
+[dir="rtl"] .sidebar {
+  border-right: none;
+  border-left: 1px solid var(--glass-border);
+}
+
+[dir="rtl"] .sidebar-item.active {
+  border-right: none;
+  border-left: 3px solid var(--theme-primary);
+}
+
+/* ==========================================================================
+   Zoom & Reflow (1.4.10)
+   ========================================================================== */
+
+/* At 400% zoom (320px equivalent), content reflows to single column */
+@media (max-width: 320px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .page-content {
+    padding: var(--space-4);
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Viewport Units Fix (mobile browser bars)
+   ========================================================================== */
+
+@supports (height: 100dvh) {
+  .page-container {
+    min-height: 100dvh;
+  }
+
+  .modal-content {
+    max-height: 85dvh;
+  }
+}

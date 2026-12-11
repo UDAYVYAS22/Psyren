@@ -1,0 +1,16 @@
+# Psyren - Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://psyren.app/sitemap.xml
+
+# Disallow private/admin routes
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /settings/
+Disallow: /onboarding/
+
+# Crawl-delay
+Crawl-delay: 10
