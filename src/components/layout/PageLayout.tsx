@@ -12,7 +12,6 @@ import { SECTIONS } from '../../data/constants';
 import { useUIStore } from '../../stores/useUIStore';
 import { useSettingsStore } from '../../stores/useSettingsStore';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-import { MeshGradientBackground } from '../ui/MeshGradientBackground';
 import { useTranslation } from 'react-i18next';
 
 interface PageLayoutProps {
@@ -61,9 +60,6 @@ export const PageLayout = ({ children, className }: PageLayoutProps) => {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-
-      {/* Mesh Gradient Background */}
-      <MeshGradientBackground />
 
       {/* Mobile Drawer Overlay */}
       <AnimatePresence>
