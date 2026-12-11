@@ -3,6 +3,7 @@
    ============================================================================ */
 
 import { forwardRef, useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { cn } from '../../utils/cn';
 
 interface SliderProps {
@@ -28,27 +29,30 @@ interface SliderProps {
 }
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(
-  ({
-    label,
-    helperText,
-    error,
-    min = 0,
-    max = 100,
-    step = 1,
-    value,
-    onChange,
-    disabled = false,
-    showValue = true,
-    showTicks = false,
-    tickStep,
-    unit,
-    orientation = 'horizontal',
-    size = 'md',
-    className,
-    id,
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledBy,
-  }, ref) => {
+  (
+    {
+      label,
+      helperText,
+      error,
+      min = 0,
+      max = 100,
+      step = 1,
+      value,
+      onChange,
+      disabled = false,
+      showValue = true,
+      showTicks = false,
+      tickStep,
+      unit,
+      orientation = 'horizontal',
+      size = 'md',
+      className,
+      id,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+    },
+    ref
+  ) => {
     const [focusedThumb, setFocusedThumb] = useState<number | null>(null);
     const trackRef = useRef<HTMLDivElement>(null);
     const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -187,6 +191,114 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     const tickCount = tickStep ? Math.floor((max - min) / tickStep) : 0;
     const ticks = tickStep ? Array.from({ length: tickCount + 1 }, (_, i) => min + i * tickStep) : [];
 
+    const renderThumbs = () =>
+      displayValues.map((val, index) => {
+        const percentage = ((val - min) / (max - min)) * 100;
+        const thumbStyle = orientation === 'horizontal'
+          ? { left: `calc(${percentage}% - ${size === 'sm' ? 8 : size === 'md' ? 10 : 12}px)` }
+          : { bottom: `calc(${percentage}% - ${size === 'sm' ? 8 : size === 'md' ? 10 : 12}px)` };
+
+        return (
+          <button
+            key={index}
+            ref={(el) => (thumbRefs.current[index] = el)}
+            type="button"
+            className={cn(
+              'slider-thumb absolute flex items-center justify-center rounded-full border-4 border-white shadow-lg',
+              'transition-all duration-150',
+              'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent-water focus-visible:ring-offset-2',
+              'hover:scale-110 active:scale-95',
+              disabled && 'cursor-not-allowed opacity-70'
+            )}
+            style={{
+              ...thumbStyle,
+              width: thumbSize,
+              height: thumbSize,
+              transform: orientation === 'horizontal' ? 'translateX(-50%)' : 'translateY(50%)',
+              zIndex: 10,
+            }}
+            onMouseDown={(e) => !disabled && handleThumbMouseDown(index, e)}
+            onTouchStart={(e) => handleThumbMouseDown(index, e as any)}
+            onKeyDown={(e) => handleKeyDown(index, e as any)}
+            tabIndex={disabled ? -1 : 0}
+            aria-label={`Value ${index + 1}`}
+            aria-valuemin={min}
+            aria-valuemax={max}
+            aria-valuenow={val}
+            aria-orientation={orientation}
+            disabled={disabled}
+            onFocus={() => setFocusedThumb(index)}
+            onBlur={() => setFocusedThumb(null)}
+          >
+            <span className="absolute inset-0 bg-accent-water rounded-full" />
+          </button>
+        );
+      });
+
+    const renderTicks = () =>
+      ticks.length > 0 &&
+      ticks.map((tick, i) => {
+        const percentage = ((tick - min) / (max - min)) * 100;
+        const isActive = values.some((v) => v >= tick);
+        return (
+          <div
+            key={i}
+            className={cn(
+              'absolute w-px h-px rounded-full transition-colors',
+              orientation === 'horizontal'
+                ? `left-[${percentage}%] top-1/2 -translate-y-1/2`
+                : `bottom-[${percentage}%] left-1/2 -translate-x-1/2`,
+              isActive ? 'bg-accent-water' : 'bg-glass-border'
+            )}
+          />
+        );
+      });
+
+    const renderTickLabels = () =>
+      showTicks &&
+      tickStep &&
+      ticks.length > 0 &&
+      tickCount <= 10 && (
+        <div className={cn('flex justify-between mt-2 text-xs text-muted', orientation === 'horizontal' ? 'w-full' : 'h-full flex-col')}>
+          {ticks.map((tick) => (
+            <span
+              key={tick}
+              className={cn('text-muted glass-text-wrapper', orientation === 'horizontal' ? '' : 'text-center')}
+            >
+              {tick}{unit ? ` ${unit}` : ''}
+            </span>
+          ))}
+        </div>
+      );
+
+    const renderValueDisplay = () => (
+      <div className="flex items-center justify-between mt-3">
+        {isRange ? (
+          <>
+            <div className="flex items-center gap-1">
+              <span className="text-sm text-muted glass-text-wrapper">Min:</span>
+              <span className="font-mono font-semibold text-primary glass-text-wrapper">
+                {values[0]}{unit ? ` ${unit}` : ''}
+              </span>
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-sm text-muted glass-text-wrapper">Max:</span>
+              <span className="font-mono font-semibold text-primary glass-text-wrapper">
+                {values[1]}{unit ? ` ${unit}` : ''}
+              </span>
+            </div>
+          </>
+        ) : (
+          <div className="flex items-center gap-1">
+            <span className="text-sm text-muted glass-text-wrapper">Value:</span>
+            <span className="font-mono text-xl font-semibold text-primary glass-text-wrapper">
+              {values[0]}{unit ? ` ${unit}` : ''}
+            </span>
+          </div>
+        )}
+      </div>
+    );
+
     return (
       <div
         ref={ref}
@@ -253,113 +365,20 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
             )}
 
             {/* Ticks */}
-            {showTicks && ticks.length > 0 && (
-              <div className="absolute inset-0 pointer-events-none">
-                {ticks.map((tick, i) => {
-                  const percentage = ((tick - min) / (max - min)) * 100;
-                  const isActive = values.some(v => v >= tick);
-                  return (
-                    <div
-                      key={i}
-                      className={cn(
-                        'absolute w-px h-px rounded-full transition-colors',
-                        orientation === 'horizontal'
-                          ? `left-[${percentage}%] top-1/2 -translate-y-1/2`
-                          : `bottom-[${percentage}%] left-1/2 -translate-x-1/2`,
-                        isActive ? 'bg-accent-water' : 'bg-glass-border'
-                      )}
-                    />
-                  );
-                })}
-              </div>
-            )}
+            {showTicks && renderTicks()}
 
             {/* Thumbs */}
-            {displayValues.map((val, index) => {
-              const percentage = ((val - min) / (max - min)) * 100;
-              const thumbStyle = orientation === 'horizontal'
-                ? { left: `calc(${percentage}% - ${size === 'sm' ? 8 : size === 'md' ? 10 : 12}px)` }
-                : { bottom: `calc(${percentage}% - ${size === 'sm' ? 8 : size === 'md' ? 10 : 12}px)` };
-
-              return (
-                <button
-                  key={index}
-                  ref={(el) => (thumbRefs.current[index] = el)}
-                  type="button"
-                  className={cn(
-                    'slider-thumb absolute flex items-center justify-center rounded-full border-4 border-white shadow-lg',
-                    'transition-all duration-150',
-                    'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent-water focus-visible:ring-offset-2',
-                    'hover:scale-110 active:scale-95',
-                    disabled && 'cursor-not-allowed opacity-70'
-                  )}
-                  style={{
-                    ...thumbStyle,
-                    width: thumbSize,
-                    height: thumbSize,
-                    transform: orientation === 'horizontal' ? 'translateX(-50%)' : 'translateY(50%)',
-                    zIndex: 10,
-                  }}
-                  onMouseDown={(e) => !disabled && handleThumbMouseDown(index, e)}
-                  onTouchStart={(e) => handleThumbMouseDown(index, e as any)}
-                  onKeyDown={(e) => handleKeyDown(index, e as any)}
-                  tabIndex={disabled ? -1 : 0}
-                  aria-label={`Value ${index + 1}`}
-                  aria-valuemin={min}
-                  aria-valuemax={max}
-                  aria-valuenow={val}
-                  aria-orientation={orientation}
-                  disabled={disabled}
-                  onFocus={() => {}}
-                  onBlur={() => {}}
-                >
-                  <span className="absolute inset-0 bg-accent-water rounded-full" />
-                </button>
-              );
-            }
-            })
+            <div className="absolute inset-0 pointer-events-none">
+              {renderThumbs()}
+            </div>
           </div>
 
           {/* Tick Labels */}
-          {showTicks && tickStep && ticks.length > 0 && tickCount <= 10 && (
-            <div className={cn('flex justify-between mt-2 text-xs text-muted', orientation === 'horizontal' ? 'w-full' : 'h-full flex-col')}>
-              {ticks.map((tick) => (
-                <span key={tick} className={cn('text-muted glass-text-wrapper', orientation === 'horizontal' ? '' : 'text-center')}>
-                  {tick}{unit ? ` ${unit}` : ''}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
+          {renderTickLabels()}
 
-        {/* Value Display */}
-        {showValue && (
-          <div className="flex items-center justify-between mt-3">
-            {isRange ? (
-              <>
-                <div className="flex items-center gap-1">
-                  <span className="text-sm text-muted glass-text-wrapper">Min:</span>
-                  <span className="font-mono font-semibold text-primary glass-text-wrapper">
-                    {values[0]}{unit ? ` ${unit}` : ''}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <span className="text-sm text-muted glass-text-wrapper">Max:</span>
-                  <span className="font-mono font-semibold text-primary glass-text-wrapper">
-                    {values[1]}{unit ? ` ${unit}` : ''}
-                  </span>
-                </div>
-              </>
-            ) : (
-              <div className="flex items-center gap-1">
-                <span className="text-sm text-muted glass-text-wrapper">Value:</span>
-                <span className="font-mono text-xl font-semibold text-primary glass-text-wrapper">
-                  {values[0]}{unit ? ` ${unit}` : ''}
-                </span>
-              </div>
-            )}
-          </div>
-        )}
+          {/* Value Display */}
+          {showValue && renderValueDisplay()}
+        </div>
 
         {error && <p className="error-text mt-2" role="alert">{error}</p>}
         {helperText && !error && <p className="helper-text mt-2">{helperText}</p>}
