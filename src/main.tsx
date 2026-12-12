@@ -9,7 +9,7 @@ import './index.css';
 
 // Create root and render
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.Fragment>
+  <React.StrictMode>
     <App />
   </React.StrictMode>
 );
