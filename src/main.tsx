@@ -46,3 +46,4 @@ if ('serviceWorker' in navigator) {
 }
 
 console.log('🏁 main.tsx finished');
+// force rebuild Sat Dec 12 13:10:45 IST 2026
