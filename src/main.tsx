@@ -7,12 +7,29 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
 
+// Debug: Log that main.tsx is executing
+console.log('🚀 main.tsx executing...');
+console.log('React:', React.version);
+console.log('ReactDOM:', typeof ReactDOM.createRoot);
+
 // Create root and render
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const rootElement = document.getElementById('root');
+console.log('Root element:', rootElement);
+
+if (!rootElement) {
+  console.error('❌ Root element not found!');
+} else {
+  console.log('✅ Root element found, creating React root...');
+  const root = ReactDOM.createRoot(rootElement);
+  console.log('✅ React root created, rendering App...');
+  
+  root.render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+  console.log('✅ App rendered!');
+}
 
 // Service Worker Registration for PWA
 if ('serviceWorker' in navigator) {
@@ -28,72 +45,4 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Handle PWA install prompt
-let deferredPrompt: any;
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  // Show install button after user has engaged with app
-  setTimeout(() => {
-    if (deferredPrompt && !localStorage.getItem('pwa-install-dismissed')) {
-      // Show custom install prompt
-      console.log('PWA install prompt available');
-    }
-  }, 30000); // Show after 30 seconds
-});
-
-// Handle PWA installed
-window.addEventListener('appinstalled', () => {
-  console.log('PWA was installed');
-  deferredPrompt = null;
-  localStorage.setItem('pwa-installed', 'true');
-});
-
-// Handle online/offline status
-window.addEventListener('online', () => {
-  console.log('App is online');
-  // Sync data if needed
-});
-
-window.addEventListener('offline', () => {
-  console.log('App is offline');
-  // Show offline indicator
-});
-
-// Handle visibility change for background sync
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') {
-    // App became visible, check for updates
-    console.log('App visible');
-  }
-});
-
-// Handle PWA update
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    // New service worker activated, reload page
-    window.location.reload();
-  });
-}
-
-// Error boundary for unhandled errors
-window.addEventListener('error', (event) => {
-  console.error('Unhandled error:', event.error);
-  // Could send to error tracking service
-});
-
-window.addEventListener('unhandledrejection', (event) => {
-  console.error('Unhandled promise rejection:', event.reason);
-  // Could send to error tracking service
-});
-
-// Performance monitoring
-if ('performance' in window) {
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      const perfData = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
-      console.log('Page load time:', perfData.loadEventEnd - perfData.startTime, 'ms');
-    }, 0);
-  });
-}// force rebuild
+console.log('🏁 main.tsx finished');
