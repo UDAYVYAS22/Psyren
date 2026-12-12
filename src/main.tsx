@@ -2,6 +2,9 @@
    Main Entry Point
    ============================================================================ */
 
+// Immediate console log to verify execution
+console.log('🚀 main.tsx START - TOP LEVEL');
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
